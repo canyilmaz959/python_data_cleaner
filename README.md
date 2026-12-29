@@ -110,7 +110,7 @@ python main.py clean examples/demo/dirty_orders.csv `
 Existing output files are not replaced unless `--force-overwrite` is specified.
 The output and JSON report paths cannot refer to the source file or to each
 other. For all command options and detailed examples, see the
-[installation and usage guide](KURULUM_VE_KULLANIM.md).
+[installation and usage guide](INSTALLATION_AND_USAGE.md).
 
 ## Project Structure
 
@@ -137,7 +137,7 @@ other. For all command options and detailed examples, see the
 │   ├── README.md
 │   └── sample_dirty.csv
 ├── .gitignore
-├── KURULUM_VE_KULLANIM.md
+├── INSTALLATION_AND_USAGE.md
 ├── main.py
 ├── pyproject.toml
 ├── README.md
