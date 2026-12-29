@@ -1,122 +1,172 @@
 # Python Data Cleaner
 
-Türkçe kurulum ve kullanım yönergeleri için [Kurulum ve Kullanım Kılavuzu](./KURULUM_VE_KULLANIM.md) dosyasına bakın.
+**A focused command-line tool for inspecting and cleaning CSV and XLSX files.**
 
-## Project Overview
+## Overview
 
-Python Data Cleaner is a command-line application for analyzing and cleaning CSV
-and XLSX data files. It uses Pandas and OpenPyXL, keeps cleaning operations
-explicit, and never modifies the source file.
+Python Data Cleaner helps analysts, small businesses, and data-service
+professionals handle common spreadsheet cleanup tasks without editing the
+original file. Inspect data quality, apply only the cleanup operations you
+select, and export a cleaned copy.
 
 ## Features
 
-- Read CSV and XLSX files
-- Preserve and report duplicate or blank column names
-- Inspect data quality without changing the source
-- Detect encoding and CSV delimiters
-- Remove duplicate rows, with optional key columns
-- Trim text whitespace
-- Normalize and uniquely rename columns
-- Remove only completely empty rows and columns
-- Export CSV or XLSX with overwrite protection
-- Print terminal reports and optionally write privacy-safe JSON reports
-- Preview changes with dry-run mode
+- Read and export CSV and XLSX files
+- Inspect row, column, duplicate, empty-row/column, missing-value, and type
+  statistics
+- Remove duplicate rows, optionally using selected columns
+- Trim leading and trailing whitespace in text fields
+- Normalize column names to unique `snake_case` names
+- Remove completely empty rows and columns when requested
+- Print terminal reports or create privacy-conscious JSON reports
+- Preview the selected cleanup with `--dry-run`
+- Protect source files and existing outputs from accidental overwrite
+- Preserve and report duplicate or blank input column names
 
-## Technologies
+## Demo
 
-- Python 3.11+
-- Pandas
-- OpenPyXL
-- Pytest
-- Python standard-library argparse
+The portfolio demo uses **entirely synthetic order data**. No real customer or
+personal information is included. CSV and XLSX inputs were both processed by
+the application, and their cleaned output values were compared.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Rows | 7 | 5 |
+| Columns | 8 | 7 |
+| Duplicate rows | 1 | 0 |
+| Completely empty rows | 1 | 0 |
+| Completely empty columns | 1 | 0 |
+| Missing cells | 18 | 4 |
+
+View the [demo instructions](examples/demo/README.md), [dirty CSV](examples/demo/dirty_orders.csv),
+[dirty XLSX](examples/demo/dirty_orders.xlsx), [cleaned CSV](examples/demo/cleaned_orders.csv),
+[cleaned XLSX](examples/demo/cleaned_orders.xlsx), and [CLI-generated JSON report](examples/demo/cleaning_report.json).
 
 ## Installation
 
+Requirements: Python 3.11 or newer. Runtime dependencies are declared in
+`pyproject.toml` (Pandas and OpenPyXL); pytest is available through the `test`
+optional dependency group.
+
+On Windows, the setup script creates or reuses `.venv` and installs the project
+and test dependencies:
+
+```powershell
+.\setup.ps1
+.\.venv\Scripts\Activate.ps1
+```
+
+Manual installation:
+
+Windows PowerShell:
+
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[test]"
 ```
 
-## Usage
+macOS/Linux:
 
-```powershell
-python main.py inspect examples/sample_dirty.csv
-python main.py clean examples/sample_dirty.csv --output cleaned.csv --remove-duplicates --trim-whitespace
+```shell
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[test]"
 ```
 
-The source file is read only. Use `--force-overwrite` only when replacing an
-existing output file is explicitly approved.
+## Quick Start
 
-## CLI Commands
-
-```powershell
-python main.py inspect examples/sample_dirty.csv
-python -c "import pandas as pd; pd.read_csv('examples/sample_dirty.csv').to_excel('examples/sample_dirty.xlsx', index=False)"
-python main.py inspect examples/sample_dirty.xlsx --sheet 0
-python main.py clean input.csv --output cleaned.csv
-python main.py clean input.xlsx --output cleaned.xlsx --remove-duplicates --trim-whitespace
-python main.py clean input.csv --output cleaned.csv --normalize-columns
-python main.py clean input.csv --output cleaned.csv --remove-empty-rows --remove-empty-columns
-python main.py clean input.csv --output cleaned.csv --remove-duplicates --duplicate-subset "customer_id,email"
-python main.py clean input.csv --output cleaned.csv --report
-python main.py clean input.csv --output cleaned.csv --report --json-report reports/cleaning.json
-python main.py clean input.csv --output cleaned.csv --remove-duplicates --dry-run
-```
-
-Supported CSV options include `--separator` and `--encoding`. XLSX sheet
-selection accepts a sheet name or numeric index through `--sheet`.
-
-## Supported File Formats
-
-| Use | Extension |
-| --- | --- |
-| Input and output | `.csv` |
-| Input and output | `.xlsx` |
-
-Other formats are rejected.
-
-## Examples
-
-The synthetic example at `examples/sample_dirty.csv` contains duplicate records,
-missing cells, whitespace, inconsistent column names, an empty row, and an empty
-column. It contains no real customer or personal data.
-
-## Testing
+Inspect a file without modifying it:
 
 ```powershell
-python -m pytest
+python main.py inspect examples/demo/dirty_orders.csv
 ```
 
-Tests use temporary directories and generated files; they do not modify the
-repository examples or source fixtures.
+Clean the synthetic CSV and write an output copy:
+
+```powershell
+python main.py clean examples/demo/dirty_orders.csv `
+  --output cleaned_orders.csv --remove-duplicates --trim-whitespace `
+  --normalize-columns --remove-empty-rows --remove-empty-columns
+```
+
+Preview selected operations without writing an output:
+
+```powershell
+python main.py clean examples/demo/dirty_orders.csv `
+  --output preview.csv --remove-duplicates --dry-run
+```
+
+Print a report and write a JSON report:
+
+```powershell
+python main.py clean examples/demo/dirty_orders.csv `
+  --output cleaned_orders.csv --remove-duplicates --report `
+  --json-report reports/cleaning.json
+```
+
+Existing output files are not replaced unless `--force-overwrite` is specified.
+The output and JSON report paths cannot refer to the source file or to each
+other. For all command options and detailed examples, see the
+[installation and usage guide](KURULUM_VE_KULLANIM.md).
 
 ## Project Structure
 
 ```text
-src/data_cleaner/
-  reader.py        CSV/XLSX reading
-  analyzer.py      Read-only quality analysis
-  cleaner.py       Explicit cleaning operations
-  exporter.py      Safe CSV/XLSX export
-  reporter.py      Terminal and JSON reporting
-  cli.py           argparse commands
-  exceptions.py    Central application errors
-tests/             Pytest suite
-examples/          Synthetic demonstration data
-reports/           Optional generated reports
-main.py            CLI entry point
+.
+├── src/data_cleaner/
+│   ├── __init__.py
+│   ├── analyzer.py
+│   ├── cleaner.py
+│   ├── cli.py
+│   ├── exceptions.py
+│   ├── exporter.py
+│   ├── reader.py
+│   └── reporter.py
+├── tests/
+│   ├── README.md
+│   ├── test_analyzer.py
+│   ├── test_cleaner.py
+│   ├── test_cli.py
+│   ├── test_exporter.py
+│   └── test_reader.py
+├── examples/
+│   ├── demo/
+│   ├── README.md
+│   └── sample_dirty.csv
+├── .gitignore
+├── KURULUM_VE_KULLANIM.md
+├── main.py
+├── pyproject.toml
+├── README.md
+└── setup.ps1
 ```
+
+## Testing
+
+Run the test suite from the activated environment:
+
+```powershell
+python -m pytest -q
+```
+
+Verified in the current Windows environment: **41 passed, 1 skipped**. The
+skipped test requires symbolic-link privileges unavailable in that environment.
 
 ## Limitations
 
-- The CLI does not infer or fill missing values.
-- Data types are not automatically converted.
-- The tool does not partially delete rows containing missing cells.
-- CSV and XLSX files are loaded as complete DataFrames; streaming or chunked
-  cleaning is not supported, so practical file size is limited by available
-  memory.
-- XLSX macro-enabled, legacy `.xls`, and CSV dialects outside the detected
-  comma, semicolon, tab, or pipe separators are not supported.
-- JSON reports contain counts and metadata, not raw cell values.
+- Legacy `.xls` and macro-enabled `.xlsm` files are not supported.
+- Missing values are not automatically filled; partially empty rows are not
+  automatically removed.
+- Data types are not explicitly converted. CSV readers infer types from text,
+  so the inferred dtype can differ from XLSX even when numeric values match.
+- CSV and XLSX inputs are loaded as complete DataFrames. Streaming or chunked
+  cleaning is not supported, and practical file size depends on available memory.
+- CSV delimiter detection covers comma, semicolon, tab, and pipe separators.
+
+## License
+
+No license file is currently included. The project’s reuse and redistribution
+terms have not been specified.

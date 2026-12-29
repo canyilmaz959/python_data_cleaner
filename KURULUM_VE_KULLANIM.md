@@ -17,21 +17,38 @@ PowerShell'de proje klasörüne geçin:
 cd C:\path\to\python_data_cleaner
 ```
 
-Sanal ortam oluşturup etkinleştirin ve uygulama ile test bağımlılıklarını kurun:
+Tek komutla sanal ortamı oluşturup uygulama ve test bağımlılıklarını kurun:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -e ".[test]"
+.\setup.ps1
 ```
 
-PowerShell sanal ortam betiğini çalıştırmaya izin vermiyorsa, sistem genelindeki
-çalıştırma politikasını değiştirmeden sanal ortam Python'unu doğrudan kullanın:
+Ardından ortamı etkinleştirin:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[test]"
+.\.venv\Scripts\Activate.ps1
+```
+
+Betik Windows'ta önce `py -3` Python başlatıcısını, bulunamazsa `python`
+komutunu kullanır ve Python 3.11 veya üzerini doğrular. `.venv` oluşturur ve
+`pyproject.toml` üzerinden uygulama ile test bağımlılıklarını kurar. Sağlam bir
+`.venv` varsa yeniden kullanır; eksik veya bozuk görünen mevcut `.venv`
+klasörünü silmez ya da üzerine yazmaz.
+
+PowerShell `setup.ps1` betiğini çalıştırmayı engelliyorsa, betiği yalnızca bu
+PowerShell sürecinde geçici olarak izin vererek çalıştırabilirsiniz:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+Bu komut sistem genelindeki çalıştırma politikasını değiştirmez. Sanal ortamı
+etkinleştirme betiği engellenirse, etkinleştirmeden sanal ortam Python'unu
+doğrudan kullanın:
+
+```powershell
 .\.venv\Scripts\python.exe main.py --help
+.\.venv\Scripts\python.exe main.py inspect examples/sample_dirty.csv
 ```
 
 Kurulumu doğrulayın:
