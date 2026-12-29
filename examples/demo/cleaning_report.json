@@ -1,0 +1,42 @@
+{
+  "source_file": "dirty_orders.csv",
+  "initial": {
+    "rows": 7,
+    "columns": 8
+  },
+  "final": {
+    "rows": 5,
+    "columns": 7
+  },
+  "found_duplicates": 1,
+  "removed_duplicates": 1,
+  "missing_values": {
+    "order_id": 1,
+    "Customer Name": 2,
+    "Product Name": 1,
+    "quantity": 1,
+    " Unit Price ": 2,
+    "order-status": 2,
+    "internal_note": 2,
+    "Unused Column": 7
+  },
+  "missing_percentages": {
+    "order_id": 14.29,
+    "Customer Name": 28.57,
+    "Product Name": 14.29,
+    "quantity": 14.29,
+    " Unit Price ": 28.57,
+    "order-status": 28.57,
+    "internal_note": 28.57,
+    "Unused Column": 100.0
+  },
+  "applied_operations": [
+    "remove-empty-rows",
+    "remove-empty-columns",
+    "trim-whitespace",
+    "normalize-columns",
+    "remove-duplicates"
+  ],
+  "output_file": "cleaned_orders.csv",
+  "result": "Success"
+}

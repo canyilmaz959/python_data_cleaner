@@ -1,0 +1,18 @@
+﻿Source file: dirty_orders.xlsx
+Rows: 7 -> 5
+Columns: 8 -> 7
+Found duplicates: 1
+Removed duplicates: 1
+Applied operations: remove-empty-rows, remove-empty-columns, trim-whitespace, normalize-columns, remove-duplicates
+Output file: cleaned_orders.xlsx
+Result: Success
+Missing values:
+  - order_id: 1 (14.29%)
+  - Customer Name: 2 (28.57%)
+  - Product Name: 1 (14.29%)
+  - quantity: 1 (14.29%)
+  -  Unit Price : 2 (28.57%)
+  - order-status: 2 (28.57%)
+  - internal_note: 2 (28.57%)
+  - Unused Column: 7 (100.00%)
+Created output: examples\demo\cleaned_orders.xlsx

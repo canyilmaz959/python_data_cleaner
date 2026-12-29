@@ -1,0 +1,16 @@
+﻿Source file: examples/demo/dirty_orders.csv
+Total rows: 7
+Total columns: 8
+Duplicate rows: 1
+Empty rows: 1
+Empty columns: 1
+Duplicate column names: none
+Columns:
+  - order_id: type=str, missing=1 (14.29%)
+  - Customer Name: type=str, missing=2 (28.57%)
+  - Product Name: type=str, missing=1 (14.29%)
+  - quantity: type=float64, missing=1 (14.29%)
+  -  Unit Price : type=float64, missing=2 (28.57%)
+  - order-status: type=str, missing=2 (28.57%)
+  - internal_note: type=str, missing=2 (28.57%)
+  - Unused Column: type=float64, missing=7 (100.00%)

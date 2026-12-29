@@ -1,0 +1,8 @@
+customer_id,Customer Name,Email Address,Status,Notes,Unused Column
+1001, Alice ,alice@example.invalid,Active,First entry,
+1002,Bob,bob@example.invalid,Inactive,,
+1001, Alice ,alice@example.invalid,Active,First entry,
+1003,Carol,,Pending,Missing email,
+1004, David ,david@example.invalid,Active,Trim me,
+,,,,,
+1005,Eve,eve@example.invalid,Inactive,,

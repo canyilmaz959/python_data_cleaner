@@ -1,0 +1,8 @@
+order_id,Customer Name,Product Name,quantity, Unit Price ,order-status,internal_note,Unused Column
+DEMO-3001, Northwind Demo ,Widget A,3,14.95, shipped , review packing ,
+DEMO-3002,Blue Oak Sample,Widget B,2,7.50,Pending,,
+DEMO-3001, Northwind Demo ,Widget A,3,14.95, shipped , review packing ,
+DEMO-3003,,Widget C,1,,Delivered, missing price ,
+DEMO-3004,Cedar Test Co,Widget D,5,0,, status needed ,
+,,,,,,,
+DEMO-3005,Harbor Example,Widget A,2,9.25,Processing,ready,

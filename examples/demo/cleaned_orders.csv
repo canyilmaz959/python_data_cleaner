@@ -1,0 +1,6 @@
+order_id,customer_name,product_name,quantity,unit_price,order_status,internal_note
+DEMO-3001,Northwind Demo,Widget A,3.0,14.95,shipped,review packing
+DEMO-3002,Blue Oak Sample,Widget B,2.0,7.5,Pending,
+DEMO-3003,,Widget C,1.0,,Delivered,missing price
+DEMO-3004,Cedar Test Co,Widget D,5.0,0.0,,status needed
+DEMO-3005,Harbor Example,Widget A,2.0,9.25,Processing,ready

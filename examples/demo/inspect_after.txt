@@ -1,0 +1,15 @@
+﻿Source file: examples/demo/cleaned_orders.csv
+Total rows: 5
+Total columns: 7
+Duplicate rows: 0
+Empty rows: 0
+Empty columns: 0
+Duplicate column names: none
+Columns:
+  - order_id: type=str, missing=0 (0.00%)
+  - customer_name: type=str, missing=1 (20.00%)
+  - product_name: type=str, missing=0 (0.00%)
+  - quantity: type=float64, missing=0 (0.00%)
+  - unit_price: type=float64, missing=1 (20.00%)
+  - order_status: type=str, missing=1 (20.00%)
+  - internal_note: type=str, missing=1 (20.00%)
